@@ -1,0 +1,7 @@
+venv/
+__Pycache__/
+.pytest_cache/
+
+data/processed/
+
+*.pyc
