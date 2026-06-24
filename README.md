@@ -2,42 +2,42 @@
 
 ## Overview
 
-This repository is a **learning-focused DataOps project** designed to demonstrate how modern DevOps practices can be applied to data engineering workflows.
+This repository was developed as a **learning-focused DataOps project** to demonstrate how modern DevOps practices can be applied to data engineering workflows.
 
-It is intentionally simplified and **not intended for production use**. Instead, it provides a hands-on way to understand how to build, test, and automate data pipelines in a structured and reproducible manner.
-
----
-
-## Learning Objectives
-
-By working through this project, you will gain practical experience in:
-
-* Building a basic **Python-based ETL pipeline**
-* Cleaning and transforming raw datasets
-* Implementing **data quality tests**
-* Automating workflows using **GitHub Actions (CI/CD)**
-* Containerizing applications with **Docker**
-* Managing infrastructure using **Terraform (IaC)**
+It was intentionally kept simple and was **not designed for production use**. Instead, the project provided a practical way to understand how to build, test, and automate data pipelines in a structured and reproducible manner.
 
 ---
 
-## Why This Project Matters
+## Learning Outcomes
 
-In real-world data engineering, pipelines must be:
+By completing this project, the following skills were practiced:
 
-* Easy to execute
+* Built a basic **Python-based ETL pipeline**
+* Cleaned and transformed raw datasets
+* Implemented **data quality tests**
+* Automated workflows using **GitHub Actions (CI/CD)**
+* Containerized the pipeline using **Docker**
+* Applied **Terraform** as a simple Infrastructure as Code (IaC) example
+
+---
+
+## Purpose of the Project
+
+In real-world data engineering, pipelines need to be:
+
+* Easy to run
 * Reliable and testable
-* Safe to modify and deploy
+* Safe to modify
 
-**DataOps** brings software engineering best practices into data workflows, enabling teams to detect issues early and deliver high-quality data consistently.
+This project demonstrated how **DataOps practices** bring software engineering principles into data workflows, allowing teams to detect issues early and deliver reliable data.
 
-This project focuses on core concepts in a simplified environment:
+The implementation focused on key concepts:
 
 * **ETL** – Extract, transform, and load data
-* **Testing** – Validate data integrity
-* **CI/CD** – Automate testing and deployment workflows
-* **Docker** – Ensure environment consistency
-* **Terraform** – Define infrastructure as code
+* **Testing** – Validating processed data
+* **CI/CD** – Automating testing workflows
+* **Docker** – Ensuring consistent environments
+* **Terraform** – Defining infrastructure using code
 
 ---
 
@@ -65,28 +65,28 @@ dataops-ci-cd-assignment/
 
 ---
 
-## Component Overview
+## Component Description
 
-| Path/File                  | Description                             |
-| -------------------------- | --------------------------------------- |
-| `data/raw/customers.csv`   | Source dataset used in the pipeline     |
-| `data/processed/`          | Stores cleaned output data              |
-| `src/etl.py`               | ETL script for processing data          |
-| `tests/test_etl.py`        | Validates data quality (no null values) |
-| `.github/workflows/ci.yml` | CI pipeline for automation              |
-| `Dockerfile`               | Defines containerized execution         |
-| `terraform/main.tf`        | Example Infrastructure as Code          |
-| `requirements.txt`         | Python dependencies                     |
+| Path/File                  | Description                                            |
+| -------------------------- | ------------------------------------------------------ |
+| `data/raw/customers.csv`   | Provided the raw dataset used in the pipeline          |
+| `data/processed/`          | Stored the cleaned output data                         |
+| `src/etl.py`               | Contained the ETL pipeline logic                       |
+| `tests/test_etl.py`        | Verified that the processed dataset had no null values |
+| `.github/workflows/ci.yml` | Automated the CI workflow                              |
+| `Dockerfile`               | Defined the container environment                      |
+| `terraform/main.tf`        | Demonstrated Infrastructure as Code                    |
+| `requirements.txt`         | Listed required Python dependencies                    |
 
 ---
 
-## ETL Pipeline Workflow
+## ETL Pipeline
 
-The pipeline (`src/etl.py`) follows three key stages:
+The ETL pipeline was implemented in `src/etl.py` and followed three main steps:
 
 ### 1. Extract
 
-Reads raw data from:
+The script read raw customer data from:
 
 ```
 data/raw/customers.csv
@@ -94,25 +94,26 @@ data/raw/customers.csv
 
 ### 2. Transform
 
-* Removes rows containing missing values
-* Prepares the dataset for downstream use
+The dataset was cleaned by removing rows containing missing values.
 
 ### 3. Load
 
-Writes cleaned data to:
+The cleaned data was saved to:
 
 ```
 data/processed/cleaned_customer.csv
 ```
 
-This simple pipeline demonstrates an important DataOps principle:
-**pipelines should be modular, repeatable, and testable.**
+This demonstrated a key DataOps principle:
+**pipelines should be simple, repeatable, and testable.**
 
 ---
 
-## Setup Guide
+## Setup Process
 
-### 1. Initialize Project
+### 1. Project Initialization
+
+The project structure was created and initialized using Git:
 
 ```bash
 mkdir dataops-ci-cd-assignment
@@ -120,7 +121,7 @@ cd dataops-ci-cd-assignment
 git init
 ```
 
-Create directories:
+Directories were created as follows:
 
 ```bash
 mkdir -p data/raw data/processed src tests terraform .github/workflows
@@ -128,7 +129,7 @@ mkdir -p data/raw data/processed src tests terraform .github/workflows
 
 ---
 
-### 2. Create Virtual Environment
+### 2. Virtual Environment Setup
 
 **Windows (PowerShell):**
 
@@ -146,7 +147,7 @@ source venv/bin/activate
 
 ---
 
-### 3. Install Dependencies
+### 3. Dependency Installation
 
 ```bash
 pip install -r requirements.txt
@@ -154,7 +155,9 @@ pip install -r requirements.txt
 
 ---
 
-## Running the Pipeline
+## Running the ETL Pipeline
+
+The ETL process was executed using:
 
 ```bash
 python src/etl.py
@@ -166,7 +169,7 @@ Expected output:
 ETL process completed successfully.
 ```
 
-Check output file:
+The processed dataset was generated at:
 
 ```
 data/processed/cleaned_customer.csv
@@ -176,51 +179,53 @@ data/processed/cleaned_customer.csv
 
 ## Running Tests
 
-Run ETL first:
+The ETL pipeline was executed before running tests:
 
 ```bash
 python src/etl.py
 ```
 
-Then execute tests:
+Tests were then run using:
 
 ```bash
 pytest
 ```
 
-### What the Test Does
+### Test Objective
 
-* Ensures the processed dataset contains **no null values**
+The test ensured that the processed dataset contained **no missing/null values**.
 
-### Why Testing Matters
+### Importance of Testing
 
-* Prevents pipeline failures
-* Provides quick feedback on changes
-* Ensures data reliability before merging code
+* Prevented data pipeline errors
+* Provided quick feedback on code changes
+* Ensured reliability before merging code
 
 ---
 
-## CI/CD with GitHub Actions
+## CI/CD Implementation
 
-Workflow file:
+The CI/CD workflow was defined in:
 
 ```
 .github/workflows/ci.yml
 ```
 
-### Pipeline Steps
+The pipeline automatically:
 
-* Checkout repository
-* Set up Python environment
-* Install dependencies
-* Execute ETL pipeline
-* Run tests
+* Checked out the repository
+* Set up the Python environment
+* Installed dependencies
+* Ran the ETL pipeline
+* Executed tests
 
-This ensures that all changes are automatically validated before integration.
+This ensured that all changes were validated before being merged.
 
 ---
 
-## Docker Usage
+## Docker Implementation
+
+Docker was used to ensure consistency across environments.
 
 ### Build Image
 
@@ -234,46 +239,39 @@ docker build -t dataops-etl .
 docker run dataops-etl
 ```
 
-Docker ensures the pipeline runs consistently across different environments.
+The container successfully executed the ETL pipeline.
 
 ---
 
-## Terraform (Infrastructure as Code)
+## Terraform Usage
 
-Navigate to Terraform directory:
+Terraform was used as a basic Infrastructure as Code example.
+
+Commands executed:
 
 ```bash
 cd terraform
-```
-
-### Initialize
-
-```bash
 terraform init
-```
-
-### Preview Changes
-
-```bash
 terraform plan
-```
-
-### Apply Configuration
-
-```bash
 terraform apply
 ```
 
-This creates:
+This created a local file:
 
 ```
 terraform/dataops-demo.txt
 ```
 
-In real-world scenarios, Terraform is used to provision cloud resources such as storage, databases, and compute services.
+This demonstrated how infrastructure can be managed using code.
 
 ---
 
-## Final Note
+## Conclusion
 
-This project is intentionally minimal to help you focus on **core DataOps concepts** without unnecessary complexity. Once comfortable, these principles can be extended to large-scale, production-grade data systems.
+This project was intentionally kept minimal to focus on **core DataOps concepts**. It provided a clear understanding of how data pipelines can be built, tested, and automated using industry-relevant tools and practices.
+
+Git Repository :
+```bash
+https://github.com/Ravindi373/DataOps-CI-CD-Assignment.git
+```
+
