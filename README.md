@@ -272,6 +272,6 @@ This project was intentionally kept minimal to focus on **core DataOps concepts*
 
 Git Repository :
 ```bash
-https://github.com/Ravindi373/DataOps-CI-CD-Assignment.git
+https://github.com/Ravindi373/DataOps-CI-CD-Project.git
 ```
 
